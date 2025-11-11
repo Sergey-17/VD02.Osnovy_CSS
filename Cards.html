@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карточки пользователей</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1200px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            width: 320px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        .card:hover .photo {
+            transform: scale(1.1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: block;
+            object-fit: cover;
+            border: 4px solid #fff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .info {
+            margin-bottom: 15px;
+        }
+
+        .info-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 16px;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .email {
+            color: #3498db;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .email:hover {
+            color: #2980b9;
+        }
+
+        .city {
+            color: #e74c3c;
+        }
+
+        .birthday {
+            color: #f39c12;
+        }
+
+        .card:hover .name {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card:hover .email {
+            color: #e74c3c;
+        }
+
+        .card:hover .city {
+            color: #3498db;
+        }
+
+        .card:hover .birthday {
+            color: #9b59b6;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .card {
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Карточка 1 -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=face" 
+                 alt="Фото пользователя" class="photo">
+            <h2 class="name">Александр Петров</h2>
+            <div class="info">
+                <div class="info-label">Email</div>
+                <div class="info-value">
+                    <a href="mailto:alex.petrov@email.com" class="email">alex.petrov@email.com</a>
+                </div>
+            </div>
+            <div class="info">
+                <div class="info-label">Дата рождения</div>
+                <div class="info-value birthday">15 марта 1990</div>
+            </div>
+            <div class="info">
+                <div class="info-label">Город</div>
+                <div class="info-value city">Москва</div>
+            </div>
+        </div>
+
+        <!-- Карточка 2 -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&h=300&fit=crop&crop=face" 
+                 alt="Фото пользователя" class="photo">
+            <h2 class="name">Мария Сидорова</h2>
+            <div class="info">
+                <div class="info-label">Email</div>
+                <div class="info-value">
+                    <a href="mailto:maria.sidorova@email.com" class="email">maria.sidorova@email.com</a>
+                </div>
+            </div>
+            <div class="info">
+                <div class="info-label">Дата рождения</div>
+                <div class="info-value birthday">22 июля 1988</div>
+            </div>
+            <div class="info">
+                <div class="info-label">Город</div>
+                <div class="info-value city">Санкт-Петербург</div>
+            </div>
+        </div>
+
+        <!-- Карточка 3 -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&crop=face" 
+                 alt="Фото пользователя" class="photo">
+            <h2 class="name">Дмитрий Козлов</h2>
+            <div class="info">
+                <div class="info-label">Email</div>
+                <div class="info-value">
+                    <a href="mailto:dmitry.kozlov@email.com" class="email">dmitry.kozlov@email.com</a>
+                </div>
+            </div>
+            <div class="info">
+                <div class="info-label">Дата рождения</div>
+                <div class="info-value birthday">8 декабря 1992</div>
+            </div>
+            <div class="info">
+                <div class="info-label">Город</div>
+                <div class="info-value city">Новосибирск</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
